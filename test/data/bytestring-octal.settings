@@ -1,0 +1,3 @@
+[bytestring-octal]
+digit=b'\0017'
+zero=b'a\0b'

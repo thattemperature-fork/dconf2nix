@@ -22,6 +22,7 @@ dconf2nixTests = Group "Tests"
 inputTests :: [InputTest]
 inputTests =
   [ it "bytestring"
+  , it "bytestring-octal"
   , (it "custom") { itRoot = Root "ca/desrt/dconf-editor" }
   , it "dict"
   , it "dump"

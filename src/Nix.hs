@@ -154,8 +154,10 @@ renderByteString bs = "''" <> T.pack (concatMap encode bs) <> "''"
           else
             [c]
 
+-- Always emit three digits: zero needs an escape digit too, and shorter
+-- escapes would absorb any following literal octal digits.
 oct :: String -> Word8 -> String
-oct acc 0 = acc
+oct acc 0 = replicate (3 - length acc) '0' <> acc
 oct acc n = oct (chr (fromIntegral (fromIntegral (ord '0') + remainder)) : acc) quotient
   where
     (quotient, remainder) = n `divMod` 8

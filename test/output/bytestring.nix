@@ -16,7 +16,7 @@ with lib.hm.gvariant;
       line-continues-single = mkByteString ''start more'';
       nix-dollar = mkByteString ''${"$"}'';
       no-unicode = mkByteString ''u202F'';
-      octal = mkByteString ''\3777\1\28\33${"$"}9m8"~\177'';
+      octal = mkByteString ''\3777\001\0028\033${"$"}9m8"~\177'';
       spaces = mkByteString '' foo\n bar '';
     };
 
